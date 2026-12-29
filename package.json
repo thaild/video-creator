@@ -26,7 +26,10 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "render:daily": "node scripts/render-daily.mjs",
+    "schedule:install": "node scripts/schedule.mjs install",
+    "schedule:remove": "node scripts/schedule.mjs remove"
   },
   "allowScripts": {
     "esbuild": false

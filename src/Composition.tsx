@@ -1,4 +1,4 @@
-import { CalculateMetadataFunction, Composition } from "remotion";
+import { CalculateMetadataFunction, Composition, Solid } from "remotion";
 
 type Props = {};
 
@@ -21,5 +21,14 @@ export const MyComposition = () => {
 };
 
 export const MyComponent: React.FC<Props> = () => {
-  return null;
+  return (
+    <>
+      <Solid
+        width={1280}
+        height={720}
+        color="gray"
+        style={{ position: "absolute" }}
+      />
+    </>
+  );
 };

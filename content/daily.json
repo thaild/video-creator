@@ -1,0 +1,8 @@
+{
+  "title": "Bản tin hôm nay",
+  "lines": [
+    "Sửa file content/daily.json để đổi nội dung",
+    "Mỗi dòng hiển thị trong 3 giây",
+    "Video được xuất vào thư mục out/"
+  ]
+}
