@@ -10,6 +10,8 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.552",
+    "@remotion/google-fonts": "4.0.552",
+    "@remotion/media": "4.0.552",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.552"
@@ -29,7 +31,9 @@
     "lint": "eslint src && tsc",
     "render:daily": "node scripts/render-daily.mjs",
     "schedule:install": "node scripts/schedule.mjs install",
-    "schedule:remove": "node scripts/schedule.mjs remove"
+    "schedule:remove": "node scripts/schedule.mjs remove",
+    "frames": "node scripts/extract-frames.mjs",
+    "render:video": "node scripts/render-video.mjs"
   },
   "allowScripts": {
     "esbuild": false

@@ -11,3 +11,5 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+// Ảnh và video mẫu nằm trong data/ (dùng với staticFile)
+Config.setPublicDir("data");

@@ -1,0 +1,39 @@
+{
+  "source": "Download.mp4",
+  "width": 576,
+  "height": 1024,
+  "fps": 30,
+  "totalFrames": 507,
+  "duration": 16.900998,
+  "hasAudio": true,
+  "scenes": [
+    {
+      "from": 0,
+      "durationInFrames": 75
+    },
+    {
+      "from": 75,
+      "durationInFrames": 72
+    },
+    {
+      "from": 147,
+      "durationInFrames": 72
+    },
+    {
+      "from": 219,
+      "durationInFrames": 72
+    },
+    {
+      "from": 291,
+      "durationInFrames": 72
+    },
+    {
+      "from": 363,
+      "durationInFrames": 72
+    },
+    {
+      "from": 435,
+      "durationInFrames": 72
+    }
+  ]
+}

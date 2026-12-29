@@ -11,6 +11,15 @@
 
 Welcome to your Remotion project!
 
+## Cấu trúc thư mục
+
+```
+src/compositions/   template video (DailyVideo, SlideshowVideo)
+scripts/            tách frame, render, đặt lịch
+data/               dữ liệu: daily.json, video mẫu, ảnh, JSON từng video
+out/                video đã render (không đưa vào git)
+```
+
 ## Commands
 
 **Install Dependencies**
@@ -28,7 +37,7 @@ npm run dev
 **Render video**
 
 ```console
-npx remotion render
+npm run render:daily
 ```
 
 **Upgrade Remotion**
@@ -39,7 +48,7 @@ npx remotion upgrade
 
 ## Tự động tạo và xuất video (macOS)
 
-Video `DailyVideo` lấy nội dung từ `content/daily.json` và được xuất ra `out/daily-YYYY-MM-DD.mp4`.
+Video `DailyVideo` lấy nội dung từ `data/daily.json` và được xuất ra `out/daily-YYYY-MM-DD.mp4`.
 
 ### Yêu cầu
 
@@ -90,7 +99,7 @@ tail -f logs/render.log
 
 ### Mở rộng
 
-Để lấy nội dung từ API, Google Sheet hoặc AI, hãy tạo bước ghi `content/daily.json` trước khi render. Việc đăng video lên YouTube, Drive... chưa được tích hợp.
+Để lấy nội dung từ API, Google Sheet hoặc AI, hãy tạo bước ghi `data/daily.json` trước khi render. Việc đăng video lên YouTube, Drive... chưa được tích hợp.
 
 ## Cài đặt trên VPS (Ubuntu, 2 CPU, 2 GB RAM)
 
@@ -170,8 +179,26 @@ Thêm dòng sau để chạy lúc 08:00 hằng ngày. Sửa `/home/USER/video-cr
 - Lấy video về máy: `scp USER@SERVER:video-creator/out/daily-YYYY-MM-DD.mp4 .`
 - Video cũ không tự xoá, kiểm tra dung lượng bằng `du -sh out`.
 - Lỗi chỉ được ghi vào log, server không gửi thông báo.
-- `content/daily.json` được git theo dõi: nếu sửa trực tiếp trên server, `git pull` có thể báo xung đột.
+- `data/daily.json` được git theo dõi: nếu sửa trực tiếp trên server, `git pull` có thể báo xung đột.
 - Không nên chạy Remotion Studio (`npm run dev`) trên VPS 2 GB; chỉnh giao diện ở máy cá nhân.
+
+## Tạo video theo video mẫu
+
+```
+data/
+  <tên-video-mẫu>/source.mp4      video mẫu
+  <tên-video-mẫu>/ref_frames/     frame và meta.json để Claude phân tích
+  images/<yyyymmdd>/              ảnh đầu vào
+  videos/<yyyymmdd>_video.json    nội dung từng video
+```
+
+1. Tách frame: `npm run frames -- duong/dan/video.mp4`
+2. Trong Claude Code, yêu cầu: "Dùng skill video-cloner, phân tích data/<tên>/ref_frames/ và tạo video từ ảnh trong data/images/<yyyymmdd>/"
+3. Render: `npm run render:video -- data/videos/<yyyymmdd>_video.json`, kết quả ở `out/<yyyymmdd>_video.mp4`
+
+Hiệu ứng kiểu TikTok (tuỳ chọn): thêm `"bpm"` để ảnh nảy theo beat, và `"effect"` cho từng cảnh là `"punch"`, `"shake"` hoặc `"flash"`. Thời lượng cảnh nên là bội số của số frame mỗi beat (fps × 60 / BPM). Xem `data/videos/20261229_beat_video.json`.
+
+Đường dẫn ảnh và nhạc trong JSON tính từ thư mục `data/`. Đặt `"audio"` thành đường dẫn file (ví dụ `"download/source.mp4"`) để có nhạc; chỉ dùng nhạc bạn có quyền sử dụng. Font được tải từ Google Fonts khi render nên cần có mạng.
 
 ## Docs
 

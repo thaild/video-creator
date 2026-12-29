@@ -1,0 +1,73 @@
+{
+  "title": {
+    "text": "Hashtag tết 2027",
+    "subtitle": "Year end party & tết 2027",
+    "color": "#FFD93B",
+    "subtitleColor": "#FFFFFF",
+    "outlineColor": "#111111",
+    "fontSize": 128,
+    "subtitleFontSize": 56,
+    "top": 495,
+    "subtitleTop": 643,
+    "scenes": 4,
+    "wipe": [
+      3,
+      27
+    ],
+    "subtitleFade": [
+      28,
+      36
+    ]
+  },
+  "audio": null,
+  "scenes": [
+    {
+      "image": "images/20261229/01.jpg",
+      "durationInFrames": 75
+    },
+    {
+      "image": "images/20261229/02.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/03.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/04.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/05.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/06.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/07.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/08.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/09.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/10.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/11.jpg",
+      "durationInFrames": 72
+    },
+    {
+      "image": "images/20261229/12.jpg",
+      "durationInFrames": 72
+    }
+  ]
+}

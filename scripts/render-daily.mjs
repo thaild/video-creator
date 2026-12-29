@@ -1,4 +1,4 @@
-// Đọc content/daily.json và render ra out/daily-YYYY-MM-DD.mp4
+// Đọc data/daily.json và render ra out/daily-YYYY-MM-DD.mp4
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -12,7 +12,7 @@ const chrome =
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 try {
-  const content = JSON.parse(readFileSync("content/daily.json", "utf8"));
+  const content = JSON.parse(readFileSync("data/daily.json", "utf8"));
   if (
     typeof content.title !== "string" ||
     !Array.isArray(content.lines) ||
@@ -20,7 +20,7 @@ try {
     !content.lines.every((line) => typeof line === "string")
   ) {
     throw new Error(
-      'content/daily.json cần "title" (chuỗi) và "lines" (mảng chuỗi, không rỗng)',
+      'data/daily.json cần "title" (chuỗi) và "lines" (mảng chuỗi, không rỗng)',
     );
   }
 
