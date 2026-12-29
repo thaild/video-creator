@@ -92,6 +92,87 @@ tail -f logs/render.log
 
 Để lấy nội dung từ API, Google Sheet hoặc AI, hãy tạo bước ghi `content/daily.json` trước khi render. Việc đăng video lên YouTube, Drive... chưa được tích hợp.
 
+## Cài đặt trên VPS (Ubuntu, 2 CPU, 2 GB RAM)
+
+Dành cho Ubuntu 22.04 hoặc 24.04, x64 hoặc arm64 (Remotion cần glibc 2.35 trở lên, không hỗ trợ Alpine). Trên Linux dùng `cron`, không dùng `npm run schedule:install` (chỉ dành cho macOS).
+
+### 1. Tạo swap 2 GB
+
+Giúp render không bị dừng vì hết RAM. Bỏ qua nếu `swapon --show` đã có swap.
+
+```bash
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+### 2. Cài thư viện hệ thống, font và Node.js 22
+
+Ubuntu 24.04:
+
+```bash
+sudo apt update
+sudo apt install -y git curl libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libgbm-dev libcups2 libcairo2 libpango-1.0-0 libatk-bridge2.0-0 fonts-noto-core fonts-noto-color-emoji
+```
+
+Ubuntu 22.04: dùng lệnh trên nhưng thay `libasound2t64` bằng `libasound2`.
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
+Font trên VPS khác trên Mac nên chữ có thể hiển thị hơi khác.
+
+### 3. Lấy mã nguồn và cài đặt
+
+```bash
+git clone https://github.com/thaild/video-creator.git
+cd video-creator
+npm ci
+npx remotion browser ensure   # tải Chrome Headless Shell
+```
+
+Repo ở chế độ private thì cần SSH key hoặc token để clone. Chạy lại `browser ensure` sau mỗi lần cài lại `node_modules`.
+
+### 4. Render thử
+
+```bash
+LOW_MEMORY=1 npm run render:daily
+```
+
+`LOW_MEMORY=1` render từng khung hình một (`--concurrency=1`) và không encode song song: chậm hơn nhưng tốn ít RAM hơn. Theo dõi RAM bằng `free -h` ở cửa sổ khác.
+
+### 5. Đặt lịch bằng cron
+
+Đặt múi giờ (cron chạy theo giờ của server):
+
+```bash
+sudo timedatectl set-timezone Asia/Ho_Chi_Minh
+sudo systemctl restart cron
+mkdir -p logs
+crontab -e
+```
+
+Thêm dòng sau để chạy lúc 08:00 hằng ngày. Sửa `/home/USER/video-creator` thành đường dẫn thật:
+
+```cron
+0 8 * * * cd /home/USER/video-creator && LOW_MEMORY=1 flock -n /tmp/video-render.lock timeout 30m /usr/bin/node scripts/render-daily.mjs >> logs/render.log 2>&1
+```
+
+`flock` chặn hai lần render chạy chồng nhau, `timeout` dừng lần render bị treo quá 30 phút.
+
+### 6. Vận hành
+
+- Xem log: `tail -n 50 logs/render.log`
+- Lấy video về máy: `scp USER@SERVER:video-creator/out/daily-YYYY-MM-DD.mp4 .`
+- Video cũ không tự xoá, kiểm tra dung lượng bằng `du -sh out`.
+- Lỗi chỉ được ghi vào log, server không gửi thông báo.
+- `content/daily.json` được git theo dõi: nếu sửa trực tiếp trên server, `git pull` có thể báo xung đột.
+- Không nên chạy Remotion Studio (`npm run dev`) trên VPS 2 GB; chỉnh giao diện ở máy cá nhân.
+
 ## Docs
 
 Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).

@@ -48,6 +48,11 @@ try {
     );
   }
 
+  // Cho máy ít RAM: render từng khung hình và không encode song song
+  if (process.env.LOW_MEMORY === "1") {
+    args.push("--concurrency=1", "--disallow-parallel-encoding");
+  }
+
   console.log(`[${now.toISOString()}] Bắt đầu render ${output}`);
   execFileSync(process.execPath, args, { stdio: "inherit" });
   console.log(`[${new Date().toISOString()}] Xong: ${output}`);
